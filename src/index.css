@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root,
+[data-club-theme="obsidian"] {
+  --dqr-bg: #08080a;
+  --dqr-ink: #f5f2eb;
+  --dqr-accent: #d4af37;
+  --dqr-accent-bright: #fff2b8;
+  --dqr-accent-deep: #b8891f;
+  --dqr-selection-bg: rgba(212, 175, 55, 0.3);
+  --dqr-selection-ink: #f8e6a0;
+}
+
+[data-club-theme="parchment"] {
+  --dqr-bg: #f4ecdc;
+  --dqr-ink: #1f1810;
+  --dqr-accent: #9a6b16;
+  --dqr-accent-bright: #c88a1e;
+  --dqr-accent-deep: #6b1520;
+  --dqr-selection-bg: rgba(159, 29, 44, 0.22);
+  --dqr-selection-ink: #1f1810;
+}
+
+[data-club-theme="emerald"] {
+  --dqr-bg: #051611;
+  --dqr-ink: #eef6f1;
+  --dqr-accent: #34d399;
+  --dqr-accent-bright: #e2be69;
+  --dqr-accent-deep: #059669;
+  --dqr-selection-bg: rgba(52, 211, 153, 0.28);
+  --dqr-selection-ink: #eef6f1;
+}
+
+[data-club-theme="sovereign"] {
+  --dqr-bg: #060d20;
+  --dqr-ink: #f7f1e3;
+  --dqr-accent: #d4af37;
+  --dqr-accent-bright: #fbe393;
+  --dqr-accent-deep: #b91c1c;
+  --dqr-selection-bg: rgba(185, 28, 28, 0.36);
+  --dqr-selection-ink: #fbe393;
+}
+
+[data-club-theme="strategist"] {
+  --dqr-bg: #141110;
+  --dqr-ink: #f1e9d8;
+  --dqr-accent: #c99c45;
+  --dqr-accent-bright: #f4e6c8;
+  --dqr-accent-deep: #b91c1c;
+  --dqr-selection-bg: rgba(200, 30, 30, 0.38);
+  --dqr-selection-ink: #faf3e3;
+}
+
+[data-club-theme="atelier"] {
+  --dqr-bg: #140f0a;
+  --dqr-ink: #f4ead8;
+  --dqr-accent: #d97706;
+  --dqr-accent-bright: #f6d594;
+  --dqr-accent-deep: #92400e;
+  --dqr-selection-bg: rgba(217, 119, 6, 0.36);
+  --dqr-selection-ink: #fff6e5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--dqr-bg);
+    color: var(--dqr-ink);
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  ::selection {
+    background-color: var(--dqr-selection-bg);
+    color: var(--dqr-selection-ink);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes crownFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    var(--dqr-accent-deep) 0%,
+    var(--dqr-accent-bright) 35%,
+    var(--dqr-accent) 55%,
+    var(--dqr-accent-bright) 75%,
+    var(--dqr-accent-deep) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s ease-in-out infinite;
+}
+
+.crown-float {
+  animation: crownFloat 3.4s ease-in-out infinite;
+}
+
+.sheen-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 236, 173, 0.22), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.sheen-hover:hover::after {
+  animation: sheenSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer-text,
+  .crown-float,
+  .sheen-hover:hover::after {
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .dqr-yearbook-print-root,
+  .dqr-yearbook-print-root *,
+  .dqr-worksheet-print-root,
+  .dqr-worksheet-print-root * {
+    visibility: visible !important;
+  }
+
+  .dqr-yearbook-print-root {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: #fdfbf5 !important;
+    color: #171411 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 16px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .dqr-worksheet-print-root {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 18px 24px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .dqr-worksheet-question-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .dqr-yearbook-no-print,
+  .dqr-worksheet-no-print {
+    display: none !important;
+  }
+}
+
